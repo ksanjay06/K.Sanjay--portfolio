@@ -5,3 +5,7 @@ desktop.ini
 *.tmp
 .vscode/
 .idea/
+
+# Local assets excluded from repo
+assets/
+
