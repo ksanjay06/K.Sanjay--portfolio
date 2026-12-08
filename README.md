@@ -51,8 +51,3 @@ Then open `http://localhost:5500` in your browser.
 
 
 
-### Netlify
-1. Drag and drop the `portfolio` folder onto [app.netlify.com/drop](https://app.netlify.com/drop), or connect your GitHub repository with build command empty and publish directory `/`.
-
-### Vercel
-1. Run `npx vercel` inside the `portfolio` folder (or import the GitHub repo in Vercel with Framework Preset: **Other** and root output directory).
