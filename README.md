@@ -49,11 +49,7 @@ Then open `http://localhost:5500` in your browser.
 - **Toggle Hero Effects**: Remove `fx-aurora`, `fx-particles`, `fx-tilt`, or `fx-cursor` classes from `<body>` in `index.html`.
 - **Enable Formspree Contact Form**: Add your Formspree endpoint URL to `data-formspree-endpoint="..."` on `<form id="contactForm">` in `index.html`.
 
-## Deploy for Free
 
-### GitHub Pages
-1. Push this repository to GitHub (e.g., `ksanjay06/portfolio`).
-2. Go to **Settings -> Pages -> Deploy from a branch**, select `main` and `/ (root)`, then save.
 
 ### Netlify
 1. Drag and drop the `portfolio` folder onto [app.netlify.com/drop](https://app.netlify.com/drop), or connect your GitHub repository with build command empty and publish directory `/`.
