@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>Sanjay K | B.Tech IT Student &amp; Software Developer Portfolio</title>
+  <meta name="title" content="Sanjay K | B.Tech IT Student & Software Developer Portfolio" />
+  <meta name="description" content="Personal portfolio of Sanjay K — B.Tech Information Technology student at VSB Engineering College, Tirunelveli. Skilled in Python, Java, React, Node.js, Flask, SQLite & Data Structures. Open to software & web developer internships." />
+  <meta name="keywords" content="Sanjay K, Sanjay Kajendran, B.Tech IT, Software Developer, Full Stack Developer, Web Developer, Portfolio, Tirunelveli, VSB Engineering College, Python, Java, React, Node.js" />
+  <meta name="author" content="Sanjay K" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#07080f" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sanjay K | Software Developer &amp; B.Tech IT Portfolio" />
+  <meta property="og:description" content="Explore projects, skills, and engineering work by Sanjay K — Full Stack &amp; Software Developer Aspirant from Tirunelveli, Tamil Nadu." />
+  <meta property="og:image" content="assets/sanjay_photo.jpeg" />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sanjay K | Software Developer Portfolio" />
+  <meta name="twitter:description" content="B.Tech IT student &amp; Software Developer aspirant building full-stack, real-time web applications." />
+  <meta name="twitter:image" content="assets/sanjay_photo.jpeg" />
+
+  <!-- Custom SVG SK Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2307080f'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='url(%23g)'%3ESK%3C/text%3E%3C/svg%3E" />
+
+  <!-- Preload Main Hero Cutout for Instant First Paint & Zero CLS -->
+  <link rel="preload" as="image" href="assets/sanjay_photo_cutout.png" />
+
+  <!-- Google Fonts: Space Grotesk (Headings), Inter (Body), JetBrains Mono (Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Structured Data (JSON-LD) for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sanjay K",
+    "jobTitle": "B.Tech Information Technology Student | Software Developer Aspirant",
+    "email": "mailto:sanjaykajendran06@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Tirunelveli",
+      "addressRegion": "Tamil Nadu",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://github.com/ksanjay06",
+      "https://www.linkedin.com/in/sanjayk2006"
+    ],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "VSB Engineering College"
+    }
+  }
+  </script>
+</head>
+<body class="fx-aurora fx-particles fx-tilt fx-cursor">
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Custom Animated Cursor (Desktop non-touch only) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Dynamic Section-Aware Aurora + Noise Grain Overlay -->
+  <div class="bg-aurora" id="bgAurora" aria-hidden="true">
+    <div class="aurora-blob aurora-1"></div>
+    <div class="aurora-blob aurora-2"></div>
+    <div class="aurora-blob aurora-3"></div>
+  </div>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <!-- Matrix Rain Overlay (Konami Code Easter Egg) -->
+  <canvas id="matrixCanvas" class="matrix-overlay" aria-hidden="true"></canvas>
+
+  <!-- Confetti Canvas (Resume Download Celebration) -->
+  <canvas id="confettiCanvas" class="confetti-overlay" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       1. PRELOADER (SK Monogram)
+       ========================================================= -->
+  <div id="preloader" class="preloader" role="status" aria-label="Loading portfolio">
+    <div class="preloader-inner">
+      <svg class="preloader-logo" viewBox="0 0 120 120" width="88" height="88" aria-hidden="true">
+        <defs>
+          <linearGradient id="preloaderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7c3aed" />
+            <stop offset="55%" stop-color="#22d3ee" />
+            <stop offset="100%" stop-color="#f59e0b" />
+          </linearGradient>
+        </defs>
+        <polygon class="hex-ring" points="60,6 108,33 108,87 60,114 12,87 12,33" fill="none" stroke="url(#preloaderGrad)" stroke-width="3" />
+        <text x="60" y="68" text-anchor="middle" class="preloader-monogram" fill="url(#preloaderGrad)">SK</text>
+      </svg>
+      <div class="preloader-bar"><span class="preloader-bar-fill"></span></div>
+      <p class="preloader-caption font-mono">INITIALIZING // SANJAY_K.SYS</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. NAVBAR
+       ========================================================= -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-brand" aria-label="Sanjay K Home">
+        <span class="brand-badge">SK</span>
+        <span class="brand-text">Sanjay<span class="accent-dot">.K</span></span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+          <li><a href="#certifications" class="nav-link" data-section="certifications">Certifications</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Command Palette Search Trigger -->
+        <button type="button" class="nav-search-btn" id="openCmdPalette" aria-label="Open command palette search (Ctrl+K)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl+K</kbd>
+        </button>
+
+        <!-- Light / Dark Theme Toggle -->
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <!-- Top-Right Navbar Resume Dropdown -->
+        <div class="nav-resume-wrap" id="navResumeWrap">
+          <button type="button" class="nav-resume-btn" id="navResumeBtn" aria-expanded="false" aria-haspopup="true" aria-controls="navResumeDropdown">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Resume</span>
+            <svg class="chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="nav-resume-dropdown glass-card" id="navResumeDropdown" role="menu">
+            <a href="assets/Sanjay_Resume.pdf" download="Sanjay_K_Resume.pdf" class="resume-option resume-download-link" data-file="PDF" role="menuitem">
+              <span class="file-icon file-pdf" aria-hidden="true">PDF</span>
+              <span>Download PDF</span>
+            </a>
+            <a href="assets/Sanjay_Resume.docx" download="Sanjay_K_Resume.docx" class="resume-option resume-download-link" data-file="Word" role="menuitem">
+              <span class="file-icon file-doc" aria-hidden="true">DOC</span>
+              <span>Download Word</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <ul class="mobile-links">
+        <li><a href="#home" class="mobile-link">Home</a></li>
+        <li><a href="#about" class="mobile-link">About</a></li>
+        <li><a href="#skills" class="mobile-link">Skills</a></li>
+        <li><a href="#projects" class="mobile-link">Projects</a></li>
+        <li><a href="#education" class="mobile-link">Education</a></li>
+        <li><a href="#certifications" class="mobile-link">Certifications</a></li>
+        <li><a href="#contact" class="mobile-link">Contact</a></li>
+      </ul>
+      <div class="mobile-drawer-footer">
+        <a href="assets/Sanjay_Resume.pdf" download="Sanjay_K_Resume.pdf" class="btn btn-primary btn-sm resume-download-link" data-file="PDF">Download PDF Resume</a>
+        <a href="assets/Sanjay_Resume.docx" download="Sanjay_K_Resume.docx" class="btn btn-outline btn-sm resume-download-link" data-file="Word">Download Word Resume</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         3. HERO SECTION (With Three.js Network, Mini-Terminal & 3D Cutout)
+         ========================================================= -->
+    <section id="home" class="hero section-band" data-aurora="260">
+      <!-- Three.js Animated Background Canvas -->
+      <canvas id="heroThreeCanvas" class="hero-three-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <!-- Hero Left: Intro + CTAs + Socials + Mini-Terminal -->
+        <div class="hero-content">
+          <div class="hero-top-row">
+            <div class="availability-badge" aria-label="Current availability status: Open to internships">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Open to internships</span>
+            </div>
+          </div>
+
+          <p class="hero-intro">Hi, I&rsquo;m</p>
+          <h1 class="hero-name glitch-text scramble-heading" data-text="Sanjay K" data-scramble="Sanjay K">
+            <span class="gradient-text">Sanjay K</span>
+          </h1>
+
+          <div class="hero-typewriter-row" aria-live="polite">
+            <span class="typewriter-prefix font-mono">&gt;_</span>
+            <span class="typewriter-text" id="typewriterText">Software Developer</span>
+            <span class="typewriter-caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-tagline">
+            B.Tech Information Technology Student | Software Developer Aspirant
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary magnetic-btn shine-btn">
+              <span>View Projects</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-outline magnetic-btn shine-btn">
+              <span>Contact Me</span>
+            </a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social and contact links">
+            <a href="https://github.com/ksanjay06" target="_blank" rel="noopener noreferrer" class="social-pill magnetic-btn" aria-label="Sanjay K GitHub Profile">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/sanjayk2006" target="_blank" rel="noopener noreferrer" class="social-pill magnetic-btn" aria-label="Sanjay K LinkedIn Profile">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="mailto:sanjaykajendran06@gmail.com" class="social-pill magnetic-btn" aria-label="Email Sanjay K">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>Email</span>
+            </a>
+          </div>
+
+          <!-- Interactive Hero Mini-Terminal -->
+          <div class="mini-terminal glass-card spotlight-card" id="miniTerminal" aria-label="Interactive portfolio terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title font-mono">sanjay@portfolio:~</span>
+              <span class="terminal-hint font-mono">Type &apos;help&apos; to begin</span>
+            </div>
+            <div class="terminal-output font-mono" id="terminalOutput" aria-live="polite"></div>
+            <form class="terminal-input-row font-mono" id="terminalForm" autocomplete="off">
+              <label for="terminalInput" class="sr-only">Terminal command input</label>
+              <span class="terminal-prompt" aria-hidden="true">sanjay@dev:~$</span>
+              <input type="text" id="terminalInput" class="terminal-input" placeholder="Type 'help' to begin..." spellcheck="false" aria-label="Enter terminal command" />
+              <span class="terminal-cursor" aria-hidden="true"></span>
+            </form>
+          </div>
+        </div>
+
+        <!-- Hero Right: 3D Pop-Out Cutout Parallax Stage -->
+        <div class="hero-visual">
+          <div class="hero-3d-stage" id="heroStage" aria-label="Interactive 3D portrait of Sanjay K">
+            <!-- Depth Layer 1: Glowing Arch & Ambient Halo (Least parallax) -->
+            <div class="stage-layer layer-arch" data-depth="10">
+              <div class="hero-arch-glow"></div>
+              <div class="hero-arch-shape"></div>
+            </div>
+
+            <!-- Depth Layer 2: Rotating HUD Rings & Orbs (Medium parallax) -->
+            <div class="stage-layer layer-rings" data-depth="22" aria-hidden="true">
+              <div class="orbit-ring ring-outer"></div>
+              <div class="orbit-ring ring-inner"></div>
+              <span class="glow-orb orb-violet"></span>
+              <span class="glow-orb orb-cyan"></span>
+              <span class="glow-orb orb-amber"></span>
+            </div>
+
+            <!-- Depth Layer 3: Transparent PNG Cutout Popping Out of Arch (High parallax) -->
+            <div class="stage-layer layer-cutout" data-depth="36">
+              <div class="cutout-float-wrap">
+                <img
+                  src="assets/sanjay_photo_cutout.png"
+                  onerror="this.onerror=null; this.src='assets/sanjay_photo.jpeg'; this.classList.add('cutout-fallback');"
+                  alt="Portrait cutout of Sanjay K, Software Developer"
+                  class="hero-cutout-img"
+                  width="540"
+                  height="720"
+                  decoding="async"
+                  fetchpriority="high"
+                />
+                <!-- Moving light-glare highlight -->
+                <div class="cutout-glare" id="cutoutGlare" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- Depth Layer 4: Floating Tech Badges (Highest parallax) -->
+            <div class="stage-layer layer-badges" data-depth="52" aria-hidden="true">
+              <div class="float-badge badge-python glass-card">
+                <span class="badge-dot cyan"></span>
+                <span class="font-mono">Python</span>
+              </div>
+              <div class="float-badge badge-java glass-card">
+                <span class="badge-dot amber"></span>
+                <span class="font-mono">Java</span>
+              </div>
+              <div class="float-badge badge-react glass-card">
+                <span class="badge-dot cyan"></span>
+                <span class="font-mono">React</span>
+              </div>
+              <div class="float-badge badge-node glass-card">
+                <span class="badge-dot violet"></span>
+                <span class="font-mono">Node.js</span>
+              </div>
+              <div class="float-badge badge-git glass-card">
+                <span class="badge-dot amber"></span>
+                <span class="font-mono">Git</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="stage-hint font-mono">
+            <span>Move cursor to explore 3D depth</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Scroll Down Indicator -->
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About Me section">
+        <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+        <span class="font-mono">SCROLL</span>
+      </a>
+    </section>
+
+    <!-- Infinite Tech Marquee Strip -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Python</span><span class="sep">&#9670;</span>
+          <span>Java (Core)</span><span class="sep">&#9670;</span>
+          <span>Data Structures &amp; Algorithms</span><span class="sep">&#9670;</span>
+          <span>React</span><span class="sep">&#9670;</span>
+          <span>Node.js</span><span class="sep">&#9670;</span>
+          <span>Express</span><span class="sep">&#9670;</span>
+          <span>Flask</span><span class="sep">&#9670;</span>
+          <span>SQLite</span><span class="sep">&#9670;</span>
+          <span>Socket.IO</span><span class="sep">&#9670;</span>
+          <span>REST APIs</span><span class="sep">&#9670;</span>
+          <span>JWT / bcrypt</span><span class="sep">&#9670;</span>
+          <span>Git &amp; GitHub</span><span class="sep">&#9670;</span>
+        </div>
+        <div class="marquee-group">
+          <span>Python</span><span class="sep">&#9670;</span>
+          <span>Java (Core)</span><span class="sep">&#9670;</span>
+          <span>Data Structures &amp; Algorithms</span><span class="sep">&#9670;</span>
+          <span>React</span><span class="sep">&#9670;</span>
+          <span>Node.js</span><span class="sep">&#9670;</span>
+          <span>Express</span><span class="sep">&#9670;</span>
+          <span>Flask</span><span class="sep">&#9670;</span>
+          <span>SQLite</span><span class="sep">&#9670;</span>
+          <span>Socket.IO</span><span class="sep">&#9670;</span>
+          <span>REST APIs</span><span class="sep">&#9670;</span>
+          <span>JWT / bcrypt</span><span class="sep">&#9670;</span>
+          <span>Git &amp; GitHub</span><span class="sep">&#9670;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         4. ABOUT ME SECTION
+         ========================================================= -->
+    <section id="about" class="section section-band" data-aurora="215">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker font-mono">01 // WHO I AM</span>
+          <h2 class="section-title scramble-heading" data-scramble="About Me">About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- Framed Original Photo -->
+          <div class="about-photo-col reveal">
+            <div class="about-photo-frame glass-card spotlight-card tilt-card">
+              <div class="photo-frame-inner">
+                <img
+                  src="assets/sanjay_photo.jpeg"
+                  alt="Sanjay K portrait"
+                  loading="lazy"
+                  width="420"
+                  height="560"
+                />
+                <div class="photo-corner tl"></div>
+                <div class="photo-corner tr"></div>
+                <div class="photo-corner bl"></div>
+                <div class="photo-corner br"></div>
+              </div>
+              <div class="photo-caption">
+                <span class="font-mono">SANJAY_K.JPG</span>
+                <span class="caption-badge">VSB Engineering College</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bio + Quick Facts + Stats & Live GitHub Counters -->
+          <div class="about-info-col">
+            <div class="about-bio glass-card spotlight-card reveal">
+              <p class="split-reveal-text" id="aboutParagraph">
+                Results-driven B.Tech IT student (3rd Year) at VSB Engineering College with hands-on experience in software development, programming and web technologies. Proficient in C, Python, Java, HTML/CSS and Data Structures &amp; Algorithms. Seeking internship / entry-level Software Developer, Web Developer or Junior Programmer roles to contribute technical skills in a collaborative Agile environment.
+              </p>
+            </div>
+
+            <!-- Quick Facts Grid -->
+            <div class="facts-grid reveal">
+              <div class="fact-card glass-card spotlight-card tilt-card">
+                <span class="fact-label font-mono">LOCATION &amp; IST</span>
+                <strong class="fact-value">Tirunelveli, Tamil Nadu</strong>
+                <span class="fact-sub font-mono" id="liveIstClock" aria-live="off">IST --:--:--</span>
+              </div>
+              <div class="fact-card glass-card spotlight-card tilt-card">
+                <span class="fact-label font-mono">DEGREE</span>
+                <strong class="fact-value">B.Tech Information Technology</strong>
+                <span class="fact-sub">VSB Engineering College</span>
+              </div>
+              <div class="fact-card glass-card spotlight-card tilt-card">
+                <span class="fact-label font-mono">ACADEMIC YEAR</span>
+                <strong class="fact-value">3rd Year (Sem 6)</strong>
+                <span class="fact-sub">2024 &ndash; 2028 (Expected)</span>
+              </div>
+              <div class="fact-card glass-card spotlight-card tilt-card">
+                <span class="fact-label font-mono">STATUS</span>
+                <strong class="fact-value status-open">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  Open to internships
+                </strong>
+                <span class="fact-sub">Software / Web Developer</span>
+              </div>
+            </div>
+
+            <!-- Animated Portfolio + Live GitHub Stats Counters -->
+            <div class="stats-grid reveal">
+              <div class="stat-card glass-card spotlight-card">
+                <span class="stat-number" data-target="3" data-suffix="+">0</span>
+                <span class="stat-label">Full-Stack Projects</span>
+              </div>
+              <div class="stat-card glass-card spotlight-card">
+                <span class="stat-number" data-target="3">0</span>
+                <span class="stat-label">Certifications</span>
+              </div>
+              <div class="stat-card glass-card spotlight-card">
+                <span class="stat-number" data-target="3" data-suffix="rd">0</span>
+                <span class="stat-label">Year B.Tech IT</span>
+              </div>
+              <div class="stat-card glass-card spotlight-card" title="Fetched live from GitHub API for ksanjay06">
+                <span class="stat-number" id="ghReposCounter" data-target="6">0</span>
+                <span class="stat-label">GitHub Repos <span class="live-pill font-mono" id="ghStatusBadge">LIVE</span></span>
+              </div>
+              <div class="stat-card glass-card spotlight-card" title="Fetched live from GitHub API for ksanjay06">
+                <span class="stat-number" id="ghFollowersCounter" data-target="2">0</span>
+                <span class="stat-label">GitHub Followers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SKILLS SECTION (3D Orbit View + Progress Bars Toggle)
+         ========================================================= -->
+    <section id="skills" class="section section-band" data-aurora="195">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker font-mono">02 // TECH ARSENAL</span>
+          <h2 class="section-title scramble-heading" data-scramble="Skills &amp; Stack">Skills &amp; Stack</h2>
+          <p class="section-subtitle">
+            Explore my core languages, web frameworks, backend tools, and collaborative soft skills.
+          </p>
+
+          <!-- Switchable View Toggle -->
+          <div class="skills-view-toggle glass-card" role="tablist" aria-label="Skills display view">
+            <button type="button" class="toggle-tab active" id="tabOrbitView" role="tab" aria-selected="true" aria-controls="skillsOrbitPanel">
+              3D Orbit View
+            </button>
+            <button type="button" class="toggle-tab" id="tabBarsView" role="tab" aria-selected="false" aria-controls="skillsBarsPanel">
+              Progress Bars
+            </button>
+          </div>
+        </div>
+
+        <!-- View 1: 3D Orbit View -->
+        <div id="skillsOrbitPanel" class="skills-panel active" role="tabpanel" aria-labelledby="tabOrbitView">
+          <div class="orbit-layout">
+            <div class="skills-orbit-stage" id="skillsOrbitStage">
+              <div class="orbit-core">
+                <span class="core-monogram">SK</span>
+                <span class="core-sub font-mono">STACK</span>
+              </div>
+
+              <!-- Ring 1: Core Languages & CS -->
+              <div class="skill-ring ring-1">
+                <button type="button" class="orbit-node" style="--i:0; --total:5;" data-skill="Python" data-level="88%" data-cat="Languages">
+                  <span class="node-code">Py</span>
+                  <span class="node-name">Python</span>
+                </button>
+                <button type="button" class="orbit-node" style="--i:1; --total:5;" data-skill="Java (Core)" data-level="82%" data-cat="Languages">
+                  <span class="node-code">Jv</span>
+                  <span class="node-name">Java</span>
+                </button>
+                <button type="button" class="orbit-node" style="--i:2; --total:5;" data-skill="C Programming" data-level="80%" data-cat="Languages">
+                  <span class="node-code">C</span>
+                  <span class="node-name">C</span>
+                </button>
+                <button type="button" class="orbit-node" style="--i:3; --total:5;" data-skill="Data Structures & Algorithms" data-level="84%" data-cat="CS Core">
+                  <span class="node-code">DSA</span>
+                  <span class="node-name">DSA</span>
+                </button>
+                <button type="button" class="orbit-node" style="--i:4; --total:5;" data-skill="Object-Oriented Programming" data-level="85%" data-cat="CS Core">
+                  <span class="node-code">OOP</span>
+                  <span class="node-name">OOP</span>
+                </button>
+              </div>
+
+              <!-- Ring 2: Web, Backend & Databases -->
+              <div class="skill-ring ring-2">
+                <button type="button" class="orbit-node" style="--i:0; --total:8;" data-skill="HTML5 & CSS3" data-level="92%" data-cat="Web">
+                  <span class="node-code">UI</span>
+                  <span class="node-name">HTML/CSS</span>
+                </button>
+                <button type="button" class="orbit-node" style="--i:1; --total:8;" data-skill="React" data-level="78%" data-cat="Web">
+                  <span class="node-code">Re</span>
+                  <span class="node-name">React</span>
+                </button>
+                <button type="button" class="orbit-node" style="--i:2; --total:8;" data-skill="Node.js" data-level="82%" data-cat="Backend">
+                  <span class="node-code">Nd</span>
+                  <span class="node-name">Node.js</span>
+                </button>
+                <button type="button" class="orbit-node" style="--i:3; --total:8;" data-skill="Express" data-level="80%" data-cat="Backend">
+                  <span class="node-code">Ex</span>
+                  <span class="node-name">Express</span>
+                </button>
+                <button type="button" class="orbit-node" style="--i:4; --total:8;" data-skill="Flask" data-level="78%" data-cat="Backend">
+                  <span class="node-code">Fl</span>
+                  <span class="node-name">Flask</span>
+                </button>
+                <button type="button" class="orbit-node" style="--i:5; --total:8;" data-skill="SQLite & DBMS/SQL" data-level="80%" data-cat="Database">
+                  <span class="node-code">DB</span>
+                  <span class="node-name">SQLite/SQL</span>
+                </button>
+                <button type="button" class="orbit-node" style="--i:6; --total:8;" data-skill="Socket.IO & REST APIs" data-level="82%" data-cat="Backend">
+                  <span class="node-code">IO</span>
+                  <span class="node-name">Socket.IO</span>
+                </button>
+                <button type="button" class="orbit-node" style="--i:7; --total:8;" data-skill="Git & GitHub" data-level="85%" data-cat="Tools">
+                  <span class="node-code">Git</span>
+                  <span class="node-name">Git</span>
+                </button>
+              </div>
+
+              <!-- Dynamic Hover / Focus Tooltip -->
+              <div class="orbit-tooltip glass-card" id="orbitTooltip" role="status" aria-live="polite">
+                <span class="tooltip-cat font-mono" id="orbitTipCat">HOVER OR FOCUS NODE</span>
+                <strong class="tooltip-title" id="orbitTipName">Interactive 3D Orbit</strong>
+                <span class="tooltip-level font-mono" id="orbitTipLevel">Hover pauses orbit</span>
+              </div>
+            </div>
+
+            <!-- Grouped Summary Chips beside Orbit -->
+            <div class="orbit-legend glass-card spotlight-card">
+              <h3>Grouped Skill Matrix</h3>
+              <div class="legend-group">
+                <h4 class="font-mono">Languages &amp; Core</h4>
+                <div class="chip-row">
+                  <span class="skill-chip">Data Structures &amp; Algorithms</span>
+                  <span class="skill-chip">Python</span>
+                  <span class="skill-chip">Java (Core)</span>
+                  <span class="skill-chip">C</span>
+                  <span class="skill-chip">Object-Oriented Programming</span>
+                </div>
+              </div>
+              <div class="legend-group">
+                <h4 class="font-mono">Web Frontend</h4>
+                <div class="chip-row">
+                  <span class="skill-chip">HTML5 &amp; CSS3</span>
+                  <span class="skill-chip">React</span>
+                  <span class="skill-chip">Chart.js</span>
+                </div>
+              </div>
+              <div class="legend-group">
+                <h4 class="font-mono">Backend &amp; Database</h4>
+                <div class="chip-row">
+                  <span class="skill-chip">Node.js</span>
+                  <span class="skill-chip">Express</span>
+                  <span class="skill-chip">Flask</span>
+                  <span class="skill-chip">SQLite</span>
+                  <span class="skill-chip">DBMS/SQL (Basics)</span>
+                  <span class="skill-chip">Socket.IO</span>
+                  <span class="skill-chip">REST APIs</span>
+                  <span class="skill-chip">JWT/bcrypt</span>
+                </div>
+              </div>
+              <div class="legend-group">
+                <h4 class="font-mono">Tools</h4>
+                <div class="chip-row">
+                  <span class="skill-chip">Git &amp; GitHub</span>
+                  <span class="skill-chip">MS Office &amp; Google Suite</span>
+                </div>
+              </div>
+              <div class="legend-group">
+                <h4 class="font-mono">Soft Skills</h4>
+                <div class="chip-row">
+                  <span class="skill-chip warm">Problem Solving</span>
+                  <span class="skill-chip warm">Team Collaboration</span>
+                  <span class="skill-chip warm">Communication</span>
+                  <span class="skill-chip warm">Time Management</span>
+                  <span class="skill-chip warm">Adaptability</span>
+                  <span class="skill-chip warm">Critical Thinking</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 2: Animated Progress Bars & Circular Progress Rings -->
+        <div id="skillsBarsPanel" class="skills-panel" role="tabpanel" aria-labelledby="tabBarsView" hidden>
+          <div class="skills-bars-grid">
+            <!-- Group 1: Languages -->
+            <div class="skill-group-card glass-card spotlight-card tilt-card">
+              <h3 class="group-title"><span class="font-mono">01</span> Languages</h3>
+              <div class="skill-bar-item" data-percent="88">
+                <div class="skill-bar-head"><span>Python</span><span class="skill-percent font-mono">0%</span></div>
+                <div class="skill-track"><div class="skill-fill"></div></div>
+              </div>
+              <div class="skill-bar-item" data-percent="82">
+                <div class="skill-bar-head"><span>Java (Core)</span><span class="skill-percent font-mono">0%</span></div>
+                <div class="skill-track"><div class="skill-fill"></div></div>
+              </div>
+              <div class="skill-bar-item" data-percent="80">
+                <div class="skill-bar-head"><span>C Programming</span><span class="skill-percent font-mono">0%</span></div>
+                <div class="skill-track"><div class="skill-fill"></div></div>
+              </div>
+              <div class="skill-bar-item" data-percent="84">
+                <div class="skill-bar-head"><span>Data Structures &amp; Algorithms</span><span class="skill-percent font-mono">0%</span></div>
+                <div class="skill-track"><div class="skill-fill"></div></div>
+              </div>
+              <div class="skill-bar-item" data-percent="85">
+                <div class="skill-bar-head"><span>Object-Oriented Programming</span><span class="skill-percent font-mono">0%</span></div>
+                <div class="skill-track"><div class="skill-fill"></div></div>
+              </div>
+            </div>
+
+            <!-- Group 2: Web -->
+            <div class="skill-group-card glass-card spotlight-card tilt-card">
+              <h3 class="group-title"><span class="font-mono">02</span> Web</h3>
+              <div class="skill-bar-item" data-percent="92">
+                <div class="skill-bar-head"><span>HTML5 &amp; CSS3</span><span class="skill-percent font-mono">0%</span></div>
+                <div class="skill-track"><div class="skill-fill"></div></div>
+              </div>
+              <div class="skill-bar-item" data-percent="78">
+                <div class="skill-bar-head"><span>React</span><span class="skill-percent font-mono">0%</span></div>
+                <div class="skill-track"><div class="skill-fill"></div></div>
+              </div>
+              <div class="skill-bar-item" data-percent="76">
+                <div class="skill-bar-head"><span>Chart.js</span><span class="skill-percent font-mono">0%</span></div>
+                <div class="skill-track"><div class="skill-fill"></div></div>
+              </div>
+              <div class="skill-bar-item" data-percent="82">
+                <div class="skill-bar-head"><span>REST APIs</span><span class="skill-percent font-mono">0%</span></div>
+                <div class="skill-track"><div class="skill-fill"></div></div>
+              </div>
+            </div>
+
+            <!-- Group 3: Backend & DB -->
+            <div class="skill-group-card glass-card spotlight-card tilt-card">
+              <h3 class="group-title"><span class="font-mono">03</span> Backend &amp; DB</h3>
+              <div class="skill-bar-item" data-percent="82">
+                <div class="skill-bar-head"><span>Node.js &amp; Express</span><span class="skill-percent font-mono">0%</span></div>
+                <div class="skill-track"><div class="skill-fill"></div></div>
+              </div>
+              <div class="skill-bar-item" data-percent="78">
+                <div class="skill-bar-head"><span>Flask</span><span class="skill-percent font-mono">0%</span></div>
+                <div class="skill-track"><div class="skill-fill"></div></div>
+              </div>
+              <div class="skill-bar-item" data-percent="80">
+                <div class="skill-bar-head"><span>SQLite &amp; DBMS/SQL (Basics)</span><span class="skill-percent font-mono">0%</span></div>
+                <div class="skill-track"><div class="skill-fill"></div></div>
+              </div>
+              <div class="skill-bar-item" data-percent="82">
+                <div class="skill-bar-head"><span>Socket.IO &amp; JWT/bcrypt</span><span class="skill-percent font-mono">0%</span></div>
+                <div class="skill-track"><div class="skill-fill"></div></div>
+              </div>
+            </div>
+
+            <!-- Group 4: Tools & Soft Skills with Circular Progress Rings -->
+            <div class="skill-group-card glass-card spotlight-card tilt-card">
+              <h3 class="group-title"><span class="font-mono">04</span> Tools &amp; Soft Skills</h3>
+              <div class="skill-bar-item" data-percent="85">
+                <div class="skill-bar-head"><span>Git &amp; GitHub</span><span class="skill-percent font-mono">0%</span></div>
+                <div class="skill-track"><div class="skill-fill"></div></div>
+              </div>
+              <div class="skill-bar-item" data-percent="86">
+                <div class="skill-bar-head"><span>MS Office &amp; Google Suite</span><span class="skill-percent font-mono">0%</span></div>
+                <div class="skill-track"><div class="skill-fill"></div></div>
+              </div>
+
+              <div class="rings-row">
+                <div class="ring-metric" data-ring="90">
+                  <svg viewBox="0 0 80 80" class="progress-ring-svg" aria-hidden="true">
+                    <circle class="ring-bg" cx="40" cy="40" r="34" />
+                    <circle class="ring-fg" cx="40" cy="40" r="34" />
+                  </svg>
+                  <span class="ring-val font-mono">0%</span>
+                  <span class="ring-lbl">Problem Solving</span>
+                </div>
+                <div class="ring-metric" data-ring="88">
+                  <svg viewBox="0 0 80 80" class="progress-ring-svg" aria-hidden="true">
+                    <circle class="ring-bg" cx="40" cy="40" r="34" />
+                    <circle class="ring-fg" cx="40" cy="40" r="34" />
+                  </svg>
+                  <span class="ring-val font-mono">0%</span>
+                  <span class="ring-lbl">Collaboration</span>
+                </div>
+                <div class="ring-metric" data-ring="86">
+                  <svg viewBox="0 0 80 80" class="progress-ring-svg" aria-hidden="true">
+                    <circle class="ring-bg" cx="40" cy="40" r="34" />
+                    <circle class="ring-fg" cx="40" cy="40" r="34" />
+                  </svg>
+                  <span class="ring-val font-mono">0%</span>
+                  <span class="ring-lbl">Critical Thinking</span>
+                </div>
+              </div>
+
+              <div class="chip-row compact-chips">
+                <span class="skill-chip warm">Communication</span>
+                <span class="skill-chip warm">Time Management</span>
+                <span class="skill-chip warm">Adaptability</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. PROJECTS SECTION (Sticky Stacking Cards + Case Study Modal)
+         ========================================================= -->
+    <section id="projects" class="section section-band" data-aurora="280">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker font-mono">03 // FEATURED WORK</span>
+          <h2 class="section-title scramble-heading" data-scramble="Projects">Projects</h2>
+          <p class="section-subtitle">
+            Full-stack, real-time web applications built end-to-end. Click any card for the full engineering case study.
+          </p>
+        </div>
+
+        <div class="projects-stack" id="projectsStack">
+          <!-- Project 1 -->
+          <article class="project-stack-card glass-card spotlight-card" data-project-id="mediexpiry" tabindex="0" role="button" aria-label="Open case study for Real-Time Medicine Expiry Tracking and Alert System">
+            <div class="project-card-top">
+              <span class="project-index font-mono">PROJECT // 01</span>
+              <span class="project-year font-mono">2026&ndash;27</span>
+            </div>
+            <div class="project-card-body">
+              <div class="project-main">
+                <h3 class="project-title">Real-Time Medicine Expiry Tracking and Alert System</h3>
+                <ul class="project-bullets">
+                  <li>Web app to track medicine batches and expiry dates with a live dashboard and automatic SMS, WhatsApp and email alerts</li>
+                  <li>Barcode scanning, FEFO stock issuing and expiry prediction</li>
+                </ul>
+                <div class="tech-chips">
+                  <span class="tech-chip">React</span>
+                  <span class="tech-chip">Flask</span>
+                  <span class="tech-chip">SQLite</span>
+                  <span class="tech-chip">REST APIs</span>
+                </div>
+              </div>
+              <div class="project-side">
+                <div class="project-preview-box">
+                  <span class="preview-tag font-mono">FEFO + ALERTS</span>
+                  <div class="preview-bars" aria-hidden="true">
+                    <span style="width:88%"></span>
+                    <span style="width:68%"></span>
+                    <span style="width:94%"></span>
+                  </div>
+                  <span class="preview-cta font-mono">Click card for Case Study &rarr;</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/ksanjay06/MediExpiry" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm shine-btn" onclick="event.stopPropagation()">GitHub</a>
+                  <a href="https://mediexpiry-production.up.railway.app" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm shine-btn" onclick="event.stopPropagation()">Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-stack-card glass-card spotlight-card" data-project-id="lifeline" tabindex="0" role="button" aria-label="Open case study for Emergency Blood Request Board - LifeLine">
+            <div class="project-card-top">
+              <span class="project-index font-mono">PROJECT // 02</span>
+              <span class="project-year font-mono">2026&ndash;27</span>
+            </div>
+            <div class="project-card-body">
+              <div class="project-main">
+                <h3 class="project-title">Emergency Blood Request Board &ndash; LifeLine</h3>
+                <ul class="project-bullets">
+                  <li>Real-time app to post urgent blood requests and instantly alert eligible donors using blood-group and 90-day eligibility matching</li>
+                  <li>JWT/bcrypt role-based authentication, live notifications, admin dashboard</li>
+                </ul>
+                <div class="tech-chips">
+                  <span class="tech-chip">Node.js</span>
+                  <span class="tech-chip">Express</span>
+                  <span class="tech-chip">Socket.IO</span>
+                  <span class="tech-chip">SQLite</span>
+                  <span class="tech-chip">Chart.js</span>
+                </div>
+              </div>
+              <div class="project-side">
+                <div class="project-preview-box">
+                  <span class="preview-tag font-mono">REAL-TIME MATCHING</span>
+                  <div class="preview-bars" aria-hidden="true">
+                    <span style="width:92%"></span>
+                    <span style="width:76%"></span>
+                    <span style="width:84%"></span>
+                  </div>
+                  <span class="preview-cta font-mono">Click card for Case Study &rarr;</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/ksanjay06/Emergency-Blood-Request-Board" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm shine-btn" onclick="event.stopPropagation()">GitHub</a>
+                  <a href="https://lifeline-production-eb80cd44.up.railway.app" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm shine-btn" onclick="event.stopPropagation()">Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-stack-card glass-card spotlight-card" data-project-id="skillswap" tabindex="0" role="button" aria-label="Open case study for SkillSwap - Campus Peer Skill Exchange">
+            <div class="project-card-top">
+              <span class="project-index font-mono">PROJECT // 03</span>
+              <span class="project-year font-mono">2025&ndash;26</span>
+            </div>
+            <div class="project-card-body">
+              <div class="project-main">
+                <h3 class="project-title">SkillSwap &ndash; Campus Peer Skill Exchange</h3>
+                <ul class="project-bullets">
+                  <li>Full-stack real-time app matching students to teach and learn skills with live chat, session booking and ratings</li>
+                  <li>JWT/bcrypt auth, role-based REST API, skill-matching algorithm, admin dashboard</li>
+                </ul>
+                <div class="tech-chips">
+                  <span class="tech-chip">Node.js</span>
+                  <span class="tech-chip">Express</span>
+                  <span class="tech-chip">SQLite</span>
+                  <span class="tech-chip">Socket.IO</span>
+                  <span class="tech-chip">Chart.js</span>
+                </div>
+              </div>
+              <div class="project-side">
+                <div class="project-preview-box">
+                  <span class="preview-tag font-mono">P2P LIVE CHAT</span>
+                  <div class="preview-bars" aria-hidden="true">
+                    <span style="width:85%"></span>
+                    <span style="width:90%"></span>
+                    <span style="width:79%"></span>
+                  </div>
+                  <span class="preview-cta font-mono">Click card for Case Study &rarr;</span>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/ksanjay06/SkillSwap-Campus-Peer-Skill-Exchange" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm shine-btn" onclick="event.stopPropagation()">GitHub</a>
+                  <a href="https://skillswap-campus-exchange.fly.dev" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm shine-btn" onclick="event.stopPropagation()">Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. EDUCATION TIMELINE SECTION
+         ========================================================= -->
+    <section id="education" class="section section-band" data-aurora="240">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker font-mono">04 // ACADEMIC PATH</span>
+          <h2 class="section-title scramble-heading" data-scramble="Education">Education</h2>
+        </div>
+
+        <div class="timeline" id="educationTimeline">
+          <div class="timeline-line" aria-hidden="true"><span class="timeline-line-glow"></span></div>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-card glass-card spotlight-card tilt-card">
+              <div class="timeline-meta">
+                <span class="timeline-period font-mono">2024 &ndash; 2028 (Expected)</span>
+                <span class="timeline-badge">Currently: 3rd Year (Sem 6)</span>
+              </div>
+              <h3>B.Tech Information Technology</h3>
+              <p class="timeline-place">VSB Engineering College, Tamil Nadu</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-card glass-card spotlight-card tilt-card">
+              <div class="timeline-meta">
+                <span class="timeline-period font-mono">2024</span>
+                <span class="timeline-badge accent-warm">82.6%</span>
+              </div>
+              <h3>Higher Secondary (12th)</h3>
+              <p class="timeline-place">Tamil Nadu State Board</p>
+              <p class="timeline-detail">Mathematics, Physics &amp; Computer Science</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-card glass-card spotlight-card tilt-card">
+              <div class="timeline-meta">
+                <span class="timeline-period font-mono">2022</span>
+                <span class="timeline-badge accent-warm">70%</span>
+              </div>
+              <h3>Secondary School (10th)</h3>
+              <p class="timeline-place">Tamil Nadu State Board</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. CERTIFICATIONS SECTION
+         ========================================================= -->
+    <section id="certifications" class="section section-band" data-aurora="180">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker font-mono">05 // CREDENTIALS</span>
+          <h2 class="section-title scramble-heading" data-scramble="Certifications">Certifications</h2>
+        </div>
+
+        <div class="certs-grid">
+          <article class="cert-card glass-card spotlight-card tilt-card reveal">
+            <div class="cert-icon font-mono" aria-hidden="true">NPTEL</div>
+            <h3>Data Analytics with Python</h3>
+            <p class="cert-issuer">NPTEL / Coursera</p>
+            <span class="cert-score font-mono">Score: 55%</span>
+          </article>
+
+          <article class="cert-card glass-card spotlight-card tilt-card reveal">
+            <div class="cert-icon font-mono" aria-hidden="true">UDEMY</div>
+            <h3>Python for Beginners</h3>
+            <p class="cert-issuer">Udemy</p>
+            <span class="cert-score font-mono">Completed</span>
+          </article>
+
+          <article class="cert-card glass-card spotlight-card tilt-card reveal">
+            <div class="cert-icon font-mono" aria-hidden="true">INFY</div>
+            <h3>Python Foundation</h3>
+            <p class="cert-issuer">Infosys</p>
+            <span class="cert-score font-mono">Certified</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. AREAS OF INTEREST SECTION
+         ========================================================= -->
+    <section id="interests" class="section section-band" data-aurora="305">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker font-mono">06 // FOCUS DOMAINS</span>
+          <h2 class="section-title scramble-heading" data-scramble="Areas of Interest">Areas of Interest</h2>
+        </div>
+
+        <div class="interests-wrap reveal">
+          <span class="interest-chip glass-card spotlight-card">Full Stack Development</span>
+          <span class="interest-chip glass-card spotlight-card">Web Development</span>
+          <span class="interest-chip glass-card spotlight-card">Machine Learning</span>
+          <span class="interest-chip glass-card spotlight-card">Cybersecurity</span>
+          <span class="interest-chip glass-card spotlight-card">Cloud Computing (awareness)</span>
+          <span class="interest-chip glass-card spotlight-card">Open Source Contribution</span>
+          <span class="interest-chip glass-card spotlight-card">DevOps basics</span>
+          <span class="interest-chip glass-card spotlight-card">REST APIs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         10. CONTACT SECTION
+         ========================================================= -->
+    <section id="contact" class="section section-band" data-aurora="255">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker font-mono">07 // GET IN TOUCH</span>
+          <h2 class="section-title scramble-heading" data-scramble="Contact">Contact</h2>
+          <p class="section-subtitle">
+            Looking for an eager Software Developer, Web Developer, or Junior Programmer intern? Let&rsquo;s connect.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info & Click-to-Copy -->
+          <div class="contact-info glass-card spotlight-card reveal">
+            <h3>Direct Channels</h3>
+            <p class="contact-lead">Reach out via email or explore my repositories and professional profile.</p>
+
+            <div class="contact-item">
+              <span class="contact-label font-mono">EMAIL</span>
+              <div class="copy-email-row">
+                <a href="mailto:sanjaykajendran06@gmail.com" class="contact-link">sanjaykajendran06@gmail.com</a>
+                <button type="button" class="copy-btn" id="copyEmailBtn" data-email="sanjaykajendran06@gmail.com" aria-label="Copy email address sanjaykajendran06@gmail.com">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label font-mono">LOCATION</span>
+              <p class="contact-val">Tirunelveli, Tamil Nadu <span class="font-mono contact-ist" id="contactIstClock"></span></p>
+            </div>
+
+            <div class="contact-socials">
+              <a href="https://github.com/ksanjay06" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm shine-btn">GitHub &nearr;</a>
+              <a href="https://www.linkedin.com/in/sanjayk2006" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm shine-btn">LinkedIn &nearr;</a>
+            </div>
+          </div>
+
+          <!-- Contact Form (mailto + optional Formspree endpoint placeholder) -->
+          <form class="contact-form glass-card spotlight-card reveal" id="contactForm" data-formspree-endpoint="" novalidate>
+            <div class="form-group">
+              <label for="contactName">Your Name</label>
+              <input type="text" id="contactName" name="name" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Your Email</label>
+              <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" rows="4" placeholder="Tell me about the internship or role..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary magnetic-btn shine-btn">
+              <span>Send Message</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+            </button>
+            <p class="form-note font-mono">Opens your default mail client directly to sanjaykajendran06@gmail.com (Formspree-ready).</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       11. FOOTER
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        <span>&copy; 2026 Sanjay K</span>
+        <span aria-hidden="true">&bull;</span>
+        <a href="mailto:sanjaykajendran06@gmail.com" class="footer-link">sanjaykajendran06@gmail.com</a>
+        <span aria-hidden="true">&bull;</span>
+        <a href="https://github.com/ksanjay06" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <span aria-hidden="true">&bull;</span>
+        <a href="https://www.linkedin.com/in/sanjayk2006" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+      </p>
+      <div class="footer-meta font-mono">
+        <span>Tip: Press <kbd>Ctrl+K</kbd> for quick jump</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back-to-Top Button (Bottom-Left so it NEVER overlaps bottom-right Resume Widget) -->
+  <button type="button" class="back-to-top glass-card" id="backToTopBtn" aria-label="Scroll back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </button>
+
+  <!-- =========================================================
+       FLOATING RESUME WIDGET (Bottom-Right Corner)
+       ========================================================= -->
+  <div class="resume-widget" id="resumeWidget">
+    <div class="resume-widget-menu glass-card" id="resumeWidgetMenu" role="menu" aria-label="Resume download options">
+      <a href="assets/Sanjay_Resume.pdf" download="Sanjay_K_Resume.pdf" class="widget-dl-btn resume-download-link" data-file="PDF" role="menuitem">
+        <span class="file-icon file-pdf" aria-hidden="true">PDF</span>
+        <span>Download PDF</span>
+      </a>
+      <a href="assets/Sanjay_Resume.docx" download="Sanjay_K_Resume.docx" class="widget-dl-btn resume-download-link" data-file="Word" role="menuitem">
+        <span class="file-icon file-doc" aria-hidden="true">DOC</span>
+        <span>Download Word</span>
+      </a>
+    </div>
+    <button type="button" class="resume-widget-trigger glass-card" id="resumeWidgetTrigger" aria-expanded="false" aria-haspopup="true" aria-controls="resumeWidgetMenu" aria-label="Open Resume Download Menu">
+      <span class="widget-pulse" aria-hidden="true"></span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><path d="M12 18v-6" /><path d="m9 15 3 3 3-3" />
+      </svg>
+      <span>Resume</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       COMMAND PALETTE MODAL (Ctrl+K / Cmd+K)
+       ========================================================= -->
+  <div class="modal-backdrop" id="cmdPaletteModal" role="dialog" aria-modal="true" aria-labelledby="cmdPaletteTitle" hidden>
+    <div class="cmd-palette glass-card">
+      <div class="cmd-search-bar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+        </svg>
+        <h2 id="cmdPaletteTitle" class="sr-only">Command Palette</h2>
+        <input type="text" id="cmdSearchInput" class="cmd-input" placeholder="Jump to section, toggle theme, open links, download resume..." autocomplete="off" aria-label="Search commands" />
+        <kbd class="cmd-esc">ESC</kbd>
+      </div>
+      <ul class="cmd-list" id="cmdList" role="listbox" aria-label="Available commands"></ul>
+      <div class="cmd-footer font-mono">
+        <span>&uarr;&darr; Navigate</span>
+        <span>&crarr; Execute</span>
+        <span>Esc Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PROJECT CASE STUDY MODAL
+       ========================================================= -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" hidden>
+    <div class="project-modal-card glass-card">
+      <button type="button" class="modal-close-btn" id="closeProjectModal" aria-label="Close case study modal">&times;</button>
+      <div class="modal-header-meta">
+        <span class="project-year font-mono" id="modalProjectYear"></span>
+        <span class="modal-tag font-mono">CASE STUDY</span>
+      </div>
+      <h2 id="projectModalTitle"></h2>
+      <div class="modal-section">
+        <h3 class="font-mono">OVERVIEW</h3>
+        <p id="modalProjectOverview"></p>
+      </div>
+      <div class="modal-section">
+        <h3 class="font-mono">TECH STACK</h3>
+        <div class="tech-chips" id="modalProjectTech"></div>
+      </div>
+      <div class="modal-section">
+        <h3 class="font-mono">KEY FEATURES</h3>
+        <ul class="project-bullets" id="modalProjectFeatures"></ul>
+      </div>
+      <div class="modal-section">
+        <h3 class="font-mono">WHAT I LEARNED</h3>
+        <p id="modalProjectLearned"></p>
+      </div>
+      <div class="modal-actions">
+        <a id="modalGithubLink" href="https://github.com/ksanjay06" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm shine-btn">GitHub</a>
+        <a id="modalDemoLink" href="https://github.com/ksanjay06" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm shine-btn">Live Demo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
+
+  <!-- Three.js CDN (deferred, graceful fallback if unavailable) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js" defer></script>
+  <!-- Main Application Script -->
+  <script src="script.js" defer></script>
+</body>
+</html>
