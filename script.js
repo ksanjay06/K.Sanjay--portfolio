@@ -250,51 +250,48 @@
       });
     });
 
-    if (REDUCED_MOTION) {
-      document.body.classList.remove('fx-cursor', 'fx-tilt');
-      return;
-    }
-
     if (IS_TOUCH) {
       document.body.classList.remove('fx-tilt');
     }
 
-    // Spotlight border + background light on glass cards
-    document.querySelectorAll('.spotlight-card').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    if (!REDUCED_MOTION) {
+      // Spotlight border + background light on glass cards
+      document.querySelectorAll('.spotlight-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
       });
-    });
 
-    // Desktop-only 3D tilt hover on .tilt-card (never on stacking project cards)
-    document.querySelectorAll('.tilt-card').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        if (document.body.classList.contains('lite-mode')) return;
-        const rect = card.getBoundingClientRect();
-        const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -8;
-        const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
-        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+      // Desktop-only 3D tilt hover on .tilt-card (never on stacking project cards)
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          if (document.body.classList.contains('lite-mode')) return;
+          const rect = card.getBoundingClientRect();
+          const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -8;
+          const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
       });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
-    });
 
-    // Magnetic buttons
-    document.querySelectorAll('.magnetic-btn').forEach((btn) => {
-      btn.addEventListener('mousemove', (e) => {
-        if (document.body.classList.contains('lite-mode')) return;
-        const rect = btn.getBoundingClientRect();
-        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
-        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
-        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      // Magnetic buttons
+      document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          if (document.body.classList.contains('lite-mode')) return;
+          const rect = btn.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
       });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = '';
-      });
-    });
+    }
 
     // Custom unique HUD reticle cursor (activates dynamically for mouse/pen, even on touchscreen laptops)
     const dot = document.getElementById('cursorDot');
