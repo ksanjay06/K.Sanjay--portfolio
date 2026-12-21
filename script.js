@@ -250,9 +250,13 @@
       });
     });
 
-    if (IS_TOUCH || REDUCED_MOTION) {
+    if (REDUCED_MOTION) {
       document.body.classList.remove('fx-cursor', 'fx-tilt');
       return;
+    }
+
+    if (IS_TOUCH) {
+      document.body.classList.remove('fx-tilt');
     }
 
     // Spotlight border + background light on glass cards
@@ -292,42 +296,87 @@
       });
     });
 
-    // Custom animated cursor (dot + trailing ring)
+    // Custom unique HUD reticle cursor (activates dynamically for mouse/pen, even on touchscreen laptops)
     const dot = document.getElementById('cursorDot');
     const ring = document.getElementById('cursorRing');
     if (!dot || !ring) return;
 
-    let mouseX = -100, mouseY = -100;
-    let ringX = -100, ringY = -100;
+    let mouseX = -120, mouseY = -120;
+    let ringX = -120, ringY = -120;
     let active = false;
+    let lastSparkAt = 0;
 
-    window.addEventListener('mousemove', (e) => {
+    const deactivateCursor = () => {
+      active = false;
+      document.body.classList.remove('cursor-active', 'cursor-hover', 'cursor-text', 'cursor-down');
+    };
+
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') {
+        deactivateCursor();
+        return;
+      }
       mouseX = e.clientX;
       mouseY = e.clientY;
       if (!active) {
         active = true;
-        document.body.classList.add('cursor-active');
+        ringX = mouseX;
+        ringY = mouseY;
+        document.body.classList.add('fx-cursor', 'cursor-active');
       }
       dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+
+      // Subtle fading diamond spark trail (throttled for smooth 60fps)
+      const now = performance.now();
+      if (now - lastSparkAt > 42) {
+        lastSparkAt = now;
+        const spark = document.createElement('span');
+        spark.className = 'cursor-spark';
+        spark.style.setProperty('--sx', `${mouseX}px`);
+        spark.style.setProperty('--sy', `${mouseY}px`);
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 440);
+      }
     }, { passive: true });
 
-    document.addEventListener('mouseleave', () => {
-      active = false;
-      document.body.classList.remove('cursor-active');
+    document.addEventListener('mouseleave', deactivateCursor);
+    window.addEventListener('blur', deactivateCursor);
+
+    const hoverTargets = 'a, button, [role="button"], .orbit-node, .tilt-card, .project-card, .cert-card, .interest-chip, .theme-toggle, .resume-trigger';
+    const textTargets = 'input, textarea, [contenteditable="true"]';
+
+    document.addEventListener('pointerover', (e) => {
+      if (!active) return;
+      const inText = Boolean(e.target.closest(textTargets));
+      const inHover = !inText && Boolean(e.target.closest(hoverTargets));
+      document.body.classList.toggle('cursor-text', inText);
+      document.body.classList.toggle('cursor-hover', inHover);
     });
 
-    const hoverTargets = 'a, button, input, textarea, [role="button"], .orbit-node';
-    document.addEventListener('mouseover', (e) => {
-      if (e.target.closest(hoverTargets)) document.body.classList.add('cursor-hover');
+    document.addEventListener('pointerout', (e) => {
+      if (!active || e.relatedTarget) return;
+      document.body.classList.remove('cursor-text', 'cursor-hover');
     });
-    document.addEventListener('mouseout', (e) => {
-      if (e.target.closest(hoverTargets)) document.body.classList.remove('cursor-hover');
-    });
+
+    window.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch' || !active) return;
+      document.body.classList.add('cursor-down');
+      const pulse = document.createElement('span');
+      pulse.className = 'cursor-pulse';
+      pulse.style.setProperty('--px', `${e.clientX}px`);
+      pulse.style.setProperty('--py', `${e.clientY}px`);
+      document.body.appendChild(pulse);
+      setTimeout(() => pulse.remove(), 520);
+    }, { passive: true });
+
+    window.addEventListener('pointerup', () => {
+      document.body.classList.remove('cursor-down');
+    }, { passive: true });
 
     const tickCursor = () => {
-      if (active && !document.hidden && !document.body.classList.contains('lite-mode')) {
-        ringX += (mouseX - ringX) * 0.16;
-        ringY += (mouseY - ringY) * 0.16;
+      if (active && !document.hidden) {
+        ringX += (mouseX - ringX) * 0.14;
+        ringY += (mouseY - ringY) * 0.14;
         ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
       }
       requestAnimationFrame(tickCursor);
